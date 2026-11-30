@@ -1,0 +1,9 @@
+Workload: w5_random  Policy: FCFS
+start @0 | B+5 @5 | D+2 @7 | C+4 @11 | A+2 @13 | E+9 @22 | end @22
+B 0 5
+D 5 7
+C 7 11
+A 11 13
+E 13 22
+Average: W=2.200  T=6.600  R=2.200
+Context switches: 4

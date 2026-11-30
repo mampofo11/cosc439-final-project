@@ -1,0 +1,8 @@
+Workload: w1_short  Policy: RR q=4
+start @0 | A+2 @2 | B+3 @5 | C+2 @7 | D+3 @10 | end @10
+A 0 2
+B 2 5
+C 5 7
+D 7 10
+Average: W=3.500  T=6.000  R=3.500
+Context switches: 3

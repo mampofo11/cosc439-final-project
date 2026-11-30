@@ -1,0 +1,8 @@
+Workload: w4_convoy  Policy: FCFS
+start @0 | A+20 @20 | B+2 @22 | C+2 @24 | D+2 @26 | end @26
+A 0 20
+B 20 22
+C 22 24
+D 24 26
+Average: W=15.500  T=22.000  R=15.500
+Context switches: 3

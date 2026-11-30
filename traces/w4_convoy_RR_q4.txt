@@ -1,0 +1,12 @@
+Workload: w4_convoy  Policy: RR q=4
+start @0 | A+4 @4 | B+2 @6 | C+2 @8 | D+2 @10 | A+16 @26 | end @26
+A 0 4
+B 4 6
+C 6 8
+D 8 10
+A 10 14
+A 14 18
+A 18 22
+A 22 26
+Average: W=5.000  T=11.500  R=3.500
+Context switches: 4

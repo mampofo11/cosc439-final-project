@@ -1,0 +1,12 @@
+Workload: w3_staggered  Policy: RR q=2
+start @0 | A+2 @2 | B+2 @4 | A+2 @6 | C+1 @7 | B+1 @8 | D+2 @10 | A+1 @11 | D+2 @13 | end @13
+A 0 2
+B 2 4
+A 4 6
+C 6 7
+B 7 8
+D 8 10
+A 10 11
+D 11 13
+Average: W=3.500  T=6.750  R=1.000
+Context switches: 7

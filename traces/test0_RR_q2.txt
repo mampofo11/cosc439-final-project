@@ -1,0 +1,10 @@
+Workload: test0  Policy: RR q=2
+start @0 | A+2 @2 | B+2 @4 | C+1 @5 | A+2 @7 | B+1 @8 | A+1 @9 | end @9
+A 0 2
+B 2 4
+C 4 5
+A 5 7
+B 7 8
+A 8 9
+Average: W=3.333  T=6.333  R=1.000
+Context switches: 5

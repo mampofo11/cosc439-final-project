@@ -1,0 +1,12 @@
+Workload: w5_random  Policy: RR q=4
+start @0 | B+4 @4 | D+2 @6 | C+4 @10 | B+1 @11 | A+2 @13 | E+9 @22 | end @22
+B 0 4
+D 4 6
+C 6 10
+B 10 11
+A 11 13
+E 13 17
+E 17 21
+E 21 22
+Average: W=3.000  T=7.400  R=1.800
+Context switches: 5

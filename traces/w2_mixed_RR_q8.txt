@@ -1,0 +1,9 @@
+Workload: w2_mixed  Policy: RR q=8
+start @0 | A+2 @2 | B+8 @10 | C+3 @13 | D+2 @15 | B+4 @19 | end @19
+A 0 2
+B 2 10
+C 10 13
+D 13 15
+B 15 19
+Average: W=7.500  T=12.250  R=6.250
+Context switches: 4

@@ -1,0 +1,8 @@
+Workload: test0  Policy: RR q=4
+start @0 | A+4 @4 | B+3 @7 | C+1 @8 | A+1 @9 | end @9
+A 0 4
+B 4 7
+C 7 8
+A 8 9
+Average: W=4.000  T=7.000  R=2.667
+Context switches: 3
