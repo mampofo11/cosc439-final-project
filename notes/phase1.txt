@@ -31,11 +31,11 @@ Metrics
 - Count switches when the CPU moves to a different process.
 
 Phase 1 checklist
-[ ] Read and check the workload file.
-[ ] Simulate FCFS.
-[ ] Simulate round robin.
-[ ] Record a trace and calculate the metrics.
-[ ] Compare results with my hand trace for test case 0.
+[x] Read and check the workload file.
+[x] Simulate FCFS.
+[x] Simulate round robin.
+[x] Record a trace and calculate the metrics.
+[x] Compare results with my hand trace for test case 0.
 
 FCFS hand trace for test0
 

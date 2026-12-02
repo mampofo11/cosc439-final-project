@@ -1,0 +1,159 @@
+COSC 439 - Hand-Traced Schedules
+
+These are hand-worked FCFS and Round Robin (q=2) examples for three
+representative workloads. Times are CPU time units. At a Round Robin slice
+boundary, processes arriving at that time join the ready queue before the
+unfinished process is returned to the back.
+
+Metric definitions:
+C = completion time
+T = C - arrival time
+W = T - burst
+R = first start - arrival time
+A context switch is counted when execution moves from one process to a
+different process. The initial dispatch is not a switch.
+
+============================================================
+1. Reference workload: test0
+============================================================
+
+Input:
+A 0 5
+B 1 3
+C 2 1
+
+FCFS schedule:
+start @0 | A +5 @5 | B +3 @8 | C +1 @9 | end @9
+
+FCFS metrics:
+Process  First start  C   T   W   R
+A        0            5   5   0   0
+B        5            8   7   4   4
+C        8            9   7   6   6
+Average                     W=3.333  T=6.333  R=3.333
+Context switches: 2 (A -> B, B -> C)
+
+Round Robin q=2 hand trace:
+Step  Time     Ran  Remaining after slice  Ready queue after slice (front first)
+1     0-2      A    A:3                    B -> C -> A
+2     2-4      B    B:1                    C -> A -> B
+3     4-5      C    C:0                    A -> B
+4     5-7      A    A:1                    B -> A
+5     7-8      B    B:0                    A
+6     8-9      A    A:0                    (empty)
+
+Round Robin q=2 schedule:
+start @0 | A +2 @2 | B +2 @4 | C +1 @5 | A +2 @7 | B +1 @8 | A +1 @9 | end @9
+
+Round Robin q=2 metrics:
+Process  First start  C   T   W   R
+A        0            9   9   4   0
+B        2            8   7   4   1
+C        4            5   3   2   2
+Average                     W=3.333  T=6.333  R=1.000
+Context switches: 5 (A -> B -> C -> A -> B -> A)
+
+============================================================
+2. Staggered arrivals: w3_staggered
+============================================================
+
+Input:
+A 0 5
+B 2 3
+C 4 1
+D 6 4
+
+FCFS schedule:
+start @0 | A +5 @5 | B +3 @8 | C +1 @9 | D +4 @13 | end @13
+
+FCFS metrics:
+Process  First start  C   T   W   R
+A        0            5   5   0   0
+B        5            8   6   3   3
+C        8            9   5   4   4
+D        9            13  7   3   3
+Average                     W=2.500  T=5.750  R=2.500
+Context switches: 3 (A -> B, B -> C, C -> D)
+
+Round Robin q=2 hand trace:
+Step  Time     Ran  Remaining after slice  Ready queue after slice (front first)
+1     0-2      A    A:3                    B -> A
+2     2-4      B    B:1                    A -> C -> B
+3     4-6      A    A:1                    C -> B -> D -> A
+4     6-7      C    C:0                    B -> D -> A
+5     7-8      B    B:0                    D -> A
+6     8-10     D    D:2                    A -> D
+7     10-11    A    A:0                    D
+8     11-13    D    D:0                    (empty)
+
+Round Robin q=2 schedule:
+start @0 | A +2 @2 | B +2 @4 | A +2 @6 | C +1 @7 | B +1 @8 | D +2 @10 | A +1 @11 | D +2 @13 | end @13
+
+Round Robin q=2 metrics:
+Process  First start  C   T   W   R
+A        0            11  11  6   0
+B        2            8   6   3   0
+C        6            7   3   2   2
+D        8            13  7   3   2
+Average                     W=3.500  T=6.750  R=1.000
+Context switches: 7 (A -> B -> A -> C -> B -> D -> A -> D)
+
+============================================================
+3. Convoy workload: w4_convoy
+============================================================
+
+Input:
+A 0 20
+B 1 2
+C 1 2
+D 2 2
+
+FCFS schedule:
+start @0 | A +20 @20 | B +2 @22 | C +2 @24 | D +2 @26 | end @26
+
+FCFS metrics:
+Process  First start  C   T   W   R
+A        0            20  20  0   0
+B        20           22  21  19  19
+C        22           24  23  21  21
+D        24           26  24  22  22
+Average                     W=15.500  T=22.000  R=15.500
+Context switches: 3 (A -> B, B -> C, C -> D)
+
+Round Robin q=2 hand trace:
+Step  Time     Ran  Remaining after slice  Ready queue after slice (front first)
+1     0-2      A    A:18                   B -> C -> D -> A
+2     2-4      B    B:0                    C -> D -> A
+3     4-6      C    C:0                    D -> A
+4     6-8      D    D:0                    A
+5     8-10     A    A:16                   A
+6     10-12    A    A:14                   A
+7     12-14    A    A:12                   A
+8     14-16    A    A:10                   A
+9     16-18    A    A:8                    A
+10    18-20    A    A:6                    A
+11    20-22    A    A:4                    A
+12    22-24    A    A:2                    A
+13    24-26    A    A:0                    (empty)
+
+Round Robin q=2 schedule:
+start @0 | A +2 @2 | B +2 @4 | C +2 @6 | D +2 @8 | A +2 @10 | A +2 @12 | A +2 @14 | A +2 @16 | A +2 @18 | A +2 @20 | A +2 @22 | A +2 @24 | A +2 @26 | end @26
+
+Round Robin q=2 metrics:
+Process  First start  C   T   W   R
+A        0            26  26  6   0
+B        2            4   3   1   1
+C        4            6   5   3   3
+D        6            8   6   4   4
+Average                     W=3.500  T=10.000  R=2.000
+Context switches: 4 (A -> B -> C -> D -> A)
+
+============================================================
+What the examples show
+============================================================
+
+- In test0, Round Robin q=2 improves average response from 3.333 to 1.000.
+- In the staggered workload, new arrivals enter the ready queue at slice
+  boundaries before the unfinished process is requeued.
+- In the convoy workload, FCFS makes the three short processes wait behind
+  A's long burst. Round Robin q=2 gives those short processes earlier turns.
