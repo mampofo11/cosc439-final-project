@@ -35,7 +35,7 @@ run_all.py   Entry point — runs everything with one command
 | w2_mixed.txt | 4 processes, t=0, mixed burst lengths (convoy effect visible) |
 | w3_staggered.txt | 4 processes, staggered arrivals |
 | w4_convoy.txt | 4 processes — one long job blocks short ones (classic convoy) |
-| w5_random.txt | 5 processes, randomly generated (seed 42, reproducible) |
+| w5_random.txt | 20 processes, randomly generated (seed 42, reproducible) |
 
 ## Scheduling rules
 
@@ -55,6 +55,10 @@ Average: W=3.333  T=6.333  R=1.000
 Context switches: 5
 Checker: PASS
 ```
+
+## Context switch definition
+
+A context switch is counted each time the CPU moves to a **different** process. The first dispatch at time 0 does not count. A process that continues running after its own quantum (because nobody else is waiting) also does not count — only transitions between two distinct process names are counted.
 
 ## Requirements
 
