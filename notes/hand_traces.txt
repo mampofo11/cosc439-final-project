@@ -1,7 +1,7 @@
 COSC 439 - Hand-Traced Schedules
 
-These are hand-worked FCFS and Round Robin (q=2) examples for three
-representative workloads. Times are CPU time units. At a Round Robin slice
+These are hand-worked FCFS and Round Robin (q=2) examples for the reference
+case and three representative workloads. Times are CPU time units. At a Round Robin slice
 boundary, processes arriving at that time join the ready queue before the
 unfinished process is returned to the back.
 
@@ -54,7 +54,54 @@ Average                     W=3.333  T=6.333  R=1.000
 Context switches: 5 (A -> B -> C -> A -> B -> A)
 
 ============================================================
-2. Staggered arrivals: w3_staggered
+2. Mixed bursts, simultaneous arrivals: w2_mixed
+============================================================
+
+Input:
+A 0 2
+B 0 12
+C 0 3
+D 0 2
+
+FCFS schedule:
+start @0 | A +2 @2 | B +12 @14 | C +3 @17 | D +2 @19 | end @19
+
+FCFS metrics:
+Process  First start  C   T   W   R
+A        0            2   2   0   0
+B        2            14  14  2   2
+C        14           17  17  14  14
+D        17           19  19  17  17
+Average                     W=8.250  T=13.000  R=8.250
+Context switches: 3 (A -> B, B -> C, C -> D)
+
+Round Robin q=2 hand trace:
+Step  Time     Ran  Remaining after slice  Ready queue after slice (front first)
+1     0-2      A    A:0                    B -> C -> D
+2     2-4      B    B:10                   C -> D -> B
+3     4-6      C    C:1                    D -> B -> C
+4     6-8      D    D:0                    B -> C
+5     8-10     B    B:8                    C -> B
+6     10-11    C    C:0                    B
+7     11-13    B    B:6                    B
+8     13-15    B    B:4                    B
+9     15-17    B    B:2                    B
+10    17-19    B    B:0                    (empty)
+
+Round Robin q=2 schedule:
+start @0 | A +2 @2 | B +2 @4 | C +2 @6 | D +2 @8 | B +2 @10 | C +1 @11 | B +2 @13 | B +2 @15 | B +2 @17 | B +2 @19 | end @19
+
+Round Robin q=2 metrics:
+Process  First start  C   T   W   R
+A        0            2   2   0   0
+B        2            19  19  7   2
+C        4            11  11  8   4
+D        6            8   8   6   6
+Average                     W=5.250  T=10.000  R=3.000
+Context switches: 6 (A -> B -> C -> D -> B -> C -> B)
+
+============================================================
+3. Staggered arrivals: w3_staggered
 ============================================================
 
 Input:
@@ -99,7 +146,7 @@ Average                     W=3.500  T=6.750  R=1.000
 Context switches: 7 (A -> B -> A -> C -> B -> D -> A -> D)
 
 ============================================================
-3. Convoy workload: w4_convoy
+4. Convoy workload: w4_convoy
 ============================================================
 
 Input:
@@ -153,6 +200,7 @@ What the examples show
 ============================================================
 
 - In test0, Round Robin q=2 improves average response from 3.333 to 1.000.
+- In the mixed-burst workload, small processes get earlier CPU turns under RR.
 - In the staggered workload, new arrivals enter the ready queue at slice
   boundaries before the unfinished process is requeued.
 - In the convoy workload, FCFS makes the three short processes wait behind

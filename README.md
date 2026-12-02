@@ -25,6 +25,7 @@ sim/         scheduler.py — read_workload, fcfs, round_robin, compute_metrics,
 checks/      check_trace.py — invariant checker (5 rules, prints PASS or FAIL)
 traces/      One .txt trace file per workload × policy (created at runtime)
 results/     One .csv summary per workload (created at runtime)
+notes/       Hand-traced FCFS and RR q=2 examples with metrics
 run_all.py   Entry point — runs everything with one command
 ```
 
@@ -43,6 +44,7 @@ run_all.py   Entry point — runs everything with one command
 
 - **FCFS**: non-preemptive, arrival order (ties by name), clock jumps on idle CPU.
 - **RR**: FIFO queue, quantum q. At slice end, newly arrived processes (including boundary arrivals at exactly the slice end time) enter the queue *before* the preempted process.
+- **RR traces**: show each quantum slice separately, including consecutive slices by the same process.
 
 ## Output format
 
