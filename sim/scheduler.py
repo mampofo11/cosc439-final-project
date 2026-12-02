@@ -101,8 +101,16 @@ def format_trace(segments):
     start_time = segments[0][1]
     end_time = segments[-1][2]
 
-    parts = [f"start @{start_time}"]
+    # Merge consecutive segments belonging to the same process
+    merged = []
     for name, start, end in segments:
+        if merged and merged[-1][0] == name:
+            merged[-1] = (name, merged[-1][1], end)
+        else:
+            merged.append((name, start, end))
+
+    parts = [f"start @{start_time}"]
+    for name, start, end in merged:
         parts.append(f"{name}+{end - start} @{end}")
     parts.append(f"end @{end_time}")
     return " | ".join(parts)

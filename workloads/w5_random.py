@@ -4,7 +4,7 @@ import os
 # Fixed seed so the workload is reproducible every run
 random.seed(42)
 
-names = ["A", "B", "C", "D", "E"]
+names = list("ABCDEFGHIJKLMNOPQRST")  # 20 processes
 processes = []
 for name in names:
     arrival = random.randint(0, 10)
