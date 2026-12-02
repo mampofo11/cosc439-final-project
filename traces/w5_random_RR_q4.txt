@@ -1,5 +1,5 @@
 Workload: w5_random  Policy: RR q=4
-start @0 | B+4 @4 | D+2 @6 | C+4 @10 | B+1 @11 | A+2 @13 | E+9 @22 | end @22
+start @0 | B+4 @4 | D+2 @6 | C+4 @10 | B+1 @11 | A+2 @13 | E+4 @17 | E+4 @21 | E+1 @22 | end @22
 B 0 4
 D 4 6
 C 6 10

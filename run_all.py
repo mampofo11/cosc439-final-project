@@ -45,6 +45,8 @@ def run_policy(workload_name, processes, segments, policy_label, q=None):
 
     ok, msg = check_trace(processes, segments, q)
     print(f"Checker: {msg}")
+    if not ok:
+        raise RuntimeError(f"{header}: {msg}")
     print()
 
     # --- save trace ---
