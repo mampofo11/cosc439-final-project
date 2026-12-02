@@ -5,8 +5,10 @@
 ## Quick start
 
 ```
-python3 run_all.py
+python run_all.py
 ```
+
+On systems where Python 3 is invoked as `python3`, use `python3 run_all.py`.
 
 That single command:
 1. Generates `workloads/w5_random.txt` (reproducible, seed = 42)

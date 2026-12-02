@@ -1,5 +1,5 @@
 Workload: w2_mixed  Policy: RR q=4
-start @0 | A+2 @2 | B+4 @6 | C+3 @9 | D+2 @11 | B+8 @19 | end @19
+start @0 | A+2 @2 | B+4 @6 | C+3 @9 | D+2 @11 | B+4 @15 | B+4 @19 | end @19
 A 0 2
 B 2 6
 C 6 9
